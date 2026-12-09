@@ -31,6 +31,8 @@ def validate(text):
     """Check the sentence against the competition gate."""
     if not isinstance(text, str):
         raise ValueError("entry must be text")
+    if "\n" in text or "\r" in text:
+        raise ValueError("entry must be a single line")
     if len(text) < MIN_CHARS or len(text) > MAX_CHARS:
         raise ValueError(
             "entry must be %d-%d characters, got %d"
